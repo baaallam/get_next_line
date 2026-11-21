@@ -1,78 +1,79 @@
-*This project has been created as part of the 42 curriculum by <your_login>.*
-
 # get_next_line
 
-## Description
+A C function that returns the next line read from a file descriptor, one call at a time.
 
-**get_next_line** is a C function that reads a text file descriptor **one line at a time**.
-
-```c
+```
 char *get_next_line(int fd);
 ```
 
-- Each call returns the next line, including the terminating `\n` (except for the last line if the file does not end with one).
-- It returns `NULL` when there is nothing left to read, or when an error occurs.
-- It works with files and standard input, with any `BUFFER_SIZE`.
-- Allowed external functions: `read`, `malloc`, `free`.
+- Returns the line including its `\n` (the last line may have none).
+- Returns `NULL` when there is nothing left to read, or on error.
+- Compiled with `-Wall -Wextra -Werror -D BUFFER_SIZE=n`. `BUFFER_SIZE` must have a default if it is not passed.
+- No global variables, no libft, no `lseek`. Helpers go in `get_next_line_utils.c`.
 
-The goal of the project is to learn about **static variables**, **file descriptors**, and **dynamic memory management** in C.
+## Architecture
 
-### Files
+A **static linked list** (`t_list *str`) keeps the data that was read but not yet returned. Each node holds one chunk (up to `BUFFER_SIZE` bytes, null-terminated).
 
-| File | Role |
-|------|------|
-| `get_next_line.c` | Main function |
-| `get_next_line_utils.c` | Helper functions |
-| `get_next_line.h` | Prototypes and `BUFFER_SIZE` default |
+Each call to `get_next_line` does:
 
-## Instructions
+1. Validate `fd` and `BUFFER_SIZE`.
+2. `read_to_list`: read chunks and append them until the list contains a `\n` or EOF is reached.
+3. `make_line`: build the line (up to and including the first `\n`) from the list.
+4. `clean_list`: remove the returned line from the list and keep only what comes after the `\n`.
 
-### Compilation
+## What is done
 
-With a chosen buffer size:
+| Function | Role | Status |
+|---|---|---|
+| `has_newline(list)` | Returns 1 if any node contains `\n`, else 0. | Correct. Remove the blank line before `{` (Norm). |
+| `ft_lstadd_back(lst, new)` | Appends a node (handles empty list). | Correct. |
+| `read_to_list(fd, str)` | Reads chunks until `\n` or EOF. Returns 0 on error, 1 otherwise (EOF is not an error). | Correct, 25 lines (Norm limit). |
+| `line_len(list)` | Counts characters up to and including the first `\n`, across nodes. | Correct. |
+| `get_next_line(fd)` | Main function, architecture in place. | Compiles only once the missing functions exist. |
 
-```bash
-cc -Wall -Wextra -Werror -D BUFFER_SIZE=42 get_next_line.c get_next_line_utils.c main.c
-```
+## What is left to build
 
-Without the flag (uses the default value defined in the header):
+1. **`make_line(list)`**
+   - Get the length with `line_len`.
+   - Allocate `length + 1`. Return `NULL` if it fails.
+   - Walk the nodes and copy characters, stopping after the `\n` or at the end of the list.
+   - Terminate with `'\0'`.
+   - Track three things: current node, position inside the node, position in the line.
 
-```bash
-cc -Wall -Wextra -Werror get_next_line.c get_next_line_utils.c main.c
-```
+2. **`clean_list(&str)`**
+   - Free the nodes that were fully consumed.
+   - If a node is partly consumed, keep only what comes after the `\n`.
+   - If nothing remains, `*str` must become `NULL`.
+   - Decide how it signals failure (a failed allocation) and make sure nothing leaks.
 
-`main.c` is your own test file (not submitted).
+3. **`free_list(&str)`**
+   - Free every node and its `content`, then set `*str` to `NULL`.
 
-### Usage
+4. **`get_next_line.h`**
+   - The `t_list` struct (`content`, `next`), all prototypes, the includes (`stdlib.h`, `unistd.h`), and a default `BUFFER_SIZE` with `#ifndef`.
+   - Add include guards.
 
-Call `get_next_line()` in a loop until it returns `NULL`, and `free()` each returned line.
+5. **Files and Norm**
+   - Max 5 functions per file: move `has_newline`, `ft_lstadd_back`, `line_len`, `free_list` to `get_next_line_utils.c`.
+   - Max 25 lines per function, 5 variables, tabs in declarations, no blank lines inside functions except after the declarations.
+   - Run `norminette`.
 
-### Testing ideas
+## Known point to fix in `get_next_line`
 
-- `BUFFER_SIZE` = 1, 42, 9999, 10000000
-- Empty file, file without a final `\n`, file with only `\n`, very long lines
-- Standard input (`./a.out < file` or typing in the terminal)
-- Invalid fd (`-1`) and closed fd
-- Memory leaks (`valgrind --leak-check=full`)
+If `clean_list` fails, the code frees `line` but not the static list. Decide what else must be freed there.
 
-## Algorithm
+## Test plan
 
-> **To complete yourself — this section must describe and justify YOUR approach.**
-> Answer these questions in your own words:
->
-> 1. **What is stored in the static variable, and why is it needed?**
-> 2. **How do you read?** When do you call `read()`, and when do you stop?
-> 3. **How do you extract the line** from what has been read, and **what do you keep** for the next call?
-> 4. **How is memory managed?** Who allocates, who frees, and when?
-> 5. **Which edge cases** do you handle (end of file, read error, empty file, `BUFFER_SIZE` = 1 or very large)?
-> 6. **Why this approach?** What are its advantages, and what is its time/space complexity?
+- Empty file.
+- File with no trailing `\n`.
+- File with only `\n` characters.
+- One very long line.
+- `BUFFER_SIZE` = 1, 42, 9999, 10000000.
+- Invalid fd (`-1`, closed fd).
+- Reading from stdin.
+- Check leaks with `valgrind --leak-check=full`.
 
-## Resources
+## Bonus (later)
 
-### References
-
-- `man 2 read`, `man 3 malloc`, `man 3 free`
-- Articles and tutorials on C static variables and file descriptors
-- *(add the exact links you used)*
-
-### Use of AI
+Support several file descriptors at once, with one static variable (an array indexed by fd).

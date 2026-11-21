@@ -6,11 +6,13 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 23:46:48 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/11/20 23:47:36 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/11/21 04:32:27 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef get_next_line
-#define get_next_line
+# define get_next_line
 
-#define Buffer 
+# define BUFFER_SIZE 1
+
+#endif

@@ -6,8 +6,11 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 18:34:35 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/11/20 23:46:40 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/11/21 04:31:09 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef get_next_line_bonus
+#ifndef GET_NEXT_LINE_BONUS
+# define GET_NEXT_LINE_BONUS
+
+#endif

@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 18:34:47 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/11/21 19:14:56 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/11/21 23:49:14 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,6 @@ int	line_len(t_list *list)
 }
 
 int	has_newline(t_list *list)
-
 {
 	int		i;
 	char	*c;

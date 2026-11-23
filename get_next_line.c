@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 18:34:47 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/11/21 23:49:14 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/11/23 06:20:20 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,7 +74,7 @@ void	ft_lstadd_back(t_list **lst, t_list *new)
 	current->next = new;
 }
 
-int	read_to_list(int fd, t_list **str)
+int	read_to_list(int fd, t_list **str, size_t buffer_size)
 {
 	ssize_t	r;
 	t_list	*string;
@@ -84,10 +84,10 @@ int	read_to_list(int fd, t_list **str)
 		string = malloc(sizeof(t_list));
 		if (!string)
 			return (0);
-		string->content = malloc(sizeof(char) * (BUFFER_SIZE + 1));
+		string->content = malloc(sizeof(char) * (buffer_size + 1));
 		if (!string->content)
 			return (free(string), 0);
-		r = read(fd, string->content, BUFFER_SIZE);
+		r = read(fd, string->content, buffer_size);
 		if (r <= 0)
 		{
 			free(string->content);
@@ -107,10 +107,11 @@ char	*get_next_line(int fd)
 {
 	static t_list	*str;
 	char			*line;
-
+	size_t			buffer_size;
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
-	if (!read_to_list(fd, &str))
+	buffer_size = (size_t)BUFFER_SIZE;
+	if (!read_to_list(fd, &str, buffer_size))
 		return (free_list(&str), NULL);
 	if (!str)
 		return (NULL);

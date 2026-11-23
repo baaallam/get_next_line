@@ -6,15 +6,18 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 23:46:48 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/11/21 18:39:22 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/11/23 06:08:40 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef GET_NEXT_LINE_H
 # define GET_NEXT_LINE_H
 
+#ifndef  BUFFER_SIZE
 # define BUFFER_SIZE 1
-# include <stdio.h>
+#endif
+
+
 # include <stdlib.h>
 # include <unistd.h>
 

@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 18:34:47 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/01 02:53:22 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/01 03:08:45 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,9 +68,7 @@ void	ft_lstadd_back(t_list **lst, t_list *new)
 	}
 	current = *lst;
 	while (current->next != NULL)
-	{
 		current = current->next;
-	}
 	current->next = new;
 }
 

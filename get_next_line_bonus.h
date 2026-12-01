@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 18:34:35 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/01 19:25:01 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/01 20:09:44 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ typedef struct s_list
 char				*get_next_line(int fd);
 int					read_to_list(int fd, t_list **str, size_t buffer_size);
 int					has_newline(t_list *list);
-void				ft_lstadd_back(t_list **lst, t_list *new);
+t_list				*new_node(size_t buffer_size);
 t_list				*ft_lstlast(t_list *lst);
 int					line_len(t_list *list);
 void				free_list(t_list **str);

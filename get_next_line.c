@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 18:34:47 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/01 03:08:45 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/01 20:08:26 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,48 +55,41 @@ int	has_newline(t_list *list)
 	return (0);
 }
 
-void	ft_lstadd_back(t_list **lst, t_list *new)
+t_list	*new_node(size_t buffer_size)
 {
-	t_list	*current;
+	t_list	*node;
 
-	if (!lst || !new)
-		return ;
-	if (*lst == NULL)
-	{
-		*lst = new;
-		return ;
-	}
-	current = *lst;
-	while (current->next != NULL)
-		current = current->next;
-	current->next = new;
+	node = malloc(sizeof(t_list));
+	if (!node)
+		return (NULL);
+	node->content = malloc(sizeof(char) * (buffer_size + 1));
+	if (!node->content)
+		return (free(node), NULL);
+	node->next = NULL;
+	return (node);
 }
 
 int	read_to_list(int fd, t_list **str, size_t buffer_size)
 {
+	t_list	*last;
+	t_list	*node;
 	ssize_t	r;
-	t_list	*string;
 
-	while (!has_newline(*str))
+	last = ft_lstlast(*str);
+	while (!has_newline(last))
 	{
-		string = malloc(sizeof(t_list));
-		if (!string)
+		node = new_node(buffer_size);
+		if (!node)
 			return (0);
-		string->content = malloc(sizeof(char) * (buffer_size + 1));
-		if (!string->content)
-			return (free(string), 0);
-		r = read(fd, string->content, buffer_size);
+		r = read(fd, node->content, buffer_size);
 		if (r <= 0)
-		{
-			free(string->content);
-			free(string);
-			if (r == -1)
-				return (0);
-			break ;
-		}
-		string->content[r] = '\0';
-		string->next = NULL;
-		ft_lstadd_back(str, string);
+			return (free(node->content), free(node), r == 0);
+		node->content[r] = '\0';
+		if (last)
+			last->next = node;
+		else
+			*str = node;
+		last = node;
 	}
 	return (1);
 }

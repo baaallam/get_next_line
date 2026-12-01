@@ -6,17 +6,16 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 23:46:48 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/11/23 06:08:40 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/01 01:38:52 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef GET_NEXT_LINE_H
 # define GET_NEXT_LINE_H
 
-#ifndef  BUFFER_SIZE
-# define BUFFER_SIZE 1
-#endif
-
+# ifndef BUFFER_SIZE
+#  define BUFFER_SIZE 1
+# endif
 
 # include <stdlib.h>
 # include <unistd.h>
@@ -28,10 +27,12 @@ typedef struct s_list
 }					t_list;
 
 char				*get_next_line(int fd);
-int					read_to_list(int fd, t_list **str);
+int					read_to_list(int fd, t_list **str, size_t buffer_size);
 int					has_newline(t_list *list);
 void				ft_lstadd_back(t_list **lst, t_list *new);
 t_list				*ft_lstlast(t_list *lst);
 int					line_len(t_list *list);
+void				free_list(t_list **str);
+char				*make_line(t_list *str);
 
 #endif

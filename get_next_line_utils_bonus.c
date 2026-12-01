@@ -6,16 +6,16 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 18:34:39 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/01 03:21:19 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/01 19:35:59 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line_bonus.h"
 
-void	free_list_bonus(t_bonus **str)
+void	free_list(t_list **str)
 {
-	t_bonus	*save;
-	t_bonus	*temp;
+	t_list	*save;
+	t_list	*temp;
 
 	save = *str;
 	while (save)
@@ -28,7 +28,7 @@ void	free_list_bonus(t_bonus **str)
 	*str = NULL;
 }
 
-char	*make_line_bonus(t_bonus *str)
+char	*make_line(t_list *str)
 {
 	char	*list;
 	int		cw;
@@ -57,13 +57,62 @@ char	*make_line_bonus(t_bonus *str)
 	return (list[cw] = '\0', list);
 }
 
-int	clean_list_bonus(t_bonus **str)
+t_list	*ft_lstlast(t_list *lst)
 {
-	// 	t_bonus	*current;
-	// 	if (!current)
-	// 		return (0);
-	// 	current = *str;
-	// 	while (current->next != NULL)
-	// 		current = current->next;
+	if (!lst)
+		return (NULL);
+	while (lst->next != NULL)
+		lst = lst->next;
+	return (lst);
+}
+
+char	*ft_strdup(char *str)
+{
+	char	*arr;
+	int		i;
+
+	if (!str)
+		return (NULL);
+	i = 0;
+	while (str[i])
+		i++;
+	arr = malloc(sizeof(char) * i + 1);
+	if (!arr)
+		return (NULL);
+	i = 0;
+	while (str[i])
+	{
+		arr[i] = str[i];
+		i++;
+	}
+	arr[i] = '\0';
+	return (arr);
+}
+
+int	clean_list(t_list **str)
+{
+	t_list	*last;
+	int		i;
+	char	*rest;
+	t_list	*new;
+
+	if (!str || !*str)
+		return (1);
+	last = ft_lstlast(*str);
+	i = 0;
+	while (last->content[i] != '\n' && last->content[i] != '\0')
+		i++;
+	if (last->content[i] == '\0' || last->content[i + 1] == '\0')
+		return (free_list(str), 1);
+	rest = ft_strdup(last->content + (i + 1));
+	if (!rest)
+		return (free_list(str), 0);
+	new = malloc(sizeof(t_list));
+	if (!new)
+		return (free(rest), free_list(str), 0);
+	new->content = rest;
+	new->next = NULL;
+	free_list(str);
+	*str = new;
 	return (1);
 }

@@ -6,13 +6,13 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 18:34:27 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/01 03:20:11 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/01 19:32:31 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line_bonus.h"
 
-int	line_len_bonus(t_bonus *list)
+int	line_len(t_list *list)
 {
 	int		i;
 	char	*content;
@@ -34,7 +34,7 @@ int	line_len_bonus(t_bonus *list)
 	return (len);
 }
 
-int	has_newline_bonus(t_bonus *list)
+int	has_newline(t_list *list)
 {
 	int		i;
 	char	*c;
@@ -55,9 +55,9 @@ int	has_newline_bonus(t_bonus *list)
 	return (0);
 }
 
-void	ft_lstadd_back_bonus(t_bonus **lst, t_bonus *new)
+void	ft_lstadd_back(t_list **lst, t_list *new)
 {
-	t_bonus	*current;
+	t_list	*current;
 
 	if (!lst || !new)
 		return ;
@@ -72,14 +72,14 @@ void	ft_lstadd_back_bonus(t_bonus **lst, t_bonus *new)
 	current->next = new;
 }
 
-int	read_to_list_bonus(int fd, t_bonus **str, size_t buffer_size)
+int	read_to_list(int fd, t_list **str, size_t buffer_size)
 {
 	ssize_t	r;
-	t_bonus	*string;
+	t_list	*string;
 
 	while (!has_newline(*str))
 	{
-		string = malloc(sizeof(t_bonus));
+		string = malloc(sizeof(t_list));
 		if (!string)
 			return (0);
 		string->content = malloc(sizeof(char) * (buffer_size + 1));
@@ -101,23 +101,23 @@ int	read_to_list_bonus(int fd, t_bonus **str, size_t buffer_size)
 	return (1);
 }
 
-// char	*get_next_line_bonus(int fd)
-// {
-// 	static t_bonus	*str;
-// 	char			*line;
-// 	size_t			buffer_size;
+char	*get_next_line(int fd)
+{
+	static t_list	*str[MAX_FD];
+	char			*line;
+	size_t			buffer_size;
 
-// 	if (fd < 0 || BUFFER_SIZE <= 0)
-// 		return (NULL);
-// 	buffer_size = (size_t)BUFFER_SIZE;
-// 	if (!read_to_list(fd, &str, buffer_size))
-// 		return (free_list(&str), NULL);
-// 	if (!str)
-// 		return (NULL);
-// 	line = make_line(str);
-// 	if (!line)
-// 		return (free_list(&str), NULL);
-// 	if (!clean_list(&str))
-// 		return (free(line), NULL);
-// 	return (line);
-// }
+	if (fd < 0 || BUFFER_SIZE <= 0 || fd >= MAX_FD)
+		return (NULL);
+	buffer_size = (size_t)BUFFER_SIZE;
+	if (!read_to_list(fd, &str[fd], buffer_size))
+		return (free_list(&str[fd]), NULL);
+	if (!str[fd])
+		return (NULL);
+	line = make_line(str[fd]);
+	if (!line)
+		return (free_list(&str[fd]), NULL);
+	if (!clean_list(&str[fd]))
+		return (free(line), NULL);
+	return (line);
+}

@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 23:46:48 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/01 02:57:14 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/01 18:51:34 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,5 +35,6 @@ int					line_len(t_list *list);
 void				free_list(t_list **str);
 char				*make_line(t_list *str);
 int					clean_list(t_list **lst);
+char				*ft_strdup(char *str);
 
 #endif

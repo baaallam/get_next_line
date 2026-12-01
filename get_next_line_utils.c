@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 18:34:43 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/01 03:14:10 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/01 19:36:06 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,13 +57,62 @@ char	*make_line(t_list *str)
 	return (list[cw] = '\0', list);
 }
 
+t_list	*ft_lstlast(t_list *lst)
+{
+	if (!lst)
+		return (NULL);
+	while (lst->next != NULL)
+		lst = lst->next;
+	return (lst);
+}
+
+char	*ft_strdup(char *str)
+{
+	char	*arr;
+	int		i;
+
+	if (!str)
+		return (NULL);
+	i = 0;
+	while (str[i])
+		i++;
+	arr = malloc(sizeof(char) * i + 1);
+	if (!arr)
+		return (NULL);
+	i = 0;
+	while (str[i])
+	{
+		arr[i] = str[i];
+		i++;
+	}
+	arr[i] = '\0';
+	return (arr);
+}
+
 int	clean_list(t_list **str)
 {
-	// 	t_list	*current;
-	// 	if (!current)
-	// 		return (0);
-	// 	current = *str;
-	// 	while (current->next != NULL)
-	// 		current = current->next;
+	t_list	*last;
+	int		i;
+	char	*rest;
+	t_list	*new;
+
+	if (!str || !*str)
+		return (1);
+	last = ft_lstlast(*str);
+	i = 0;
+	while (last->content[i] != '\n' && last->content[i] != '\0')
+		i++;
+	if (last->content[i] == '\0' || last->content[i + 1] == '\0')
+		return (free_list(str), 1);
+	rest = ft_strdup(last->content + (i + 1));
+	if (!rest)
+		return (free_list(str), 0);
+	new = malloc(sizeof(t_list));
+	if (!new)
+		return (free(rest), free_list(str), 0);
+	new->content = rest;
+	new->next = NULL;
+	free_list(str);
+	*str = new;
 	return (1);
 }

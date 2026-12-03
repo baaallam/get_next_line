@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 18:34:47 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/03 15:19:30 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/03 15:44:34 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,8 +82,8 @@ int	read_to_list(int fd, t_list **str, size_t buffer_size)
 		if (!node)
 			return (0);
 		r = read(fd, node->content, buffer_size);
-		if (r <= 0) 
-			return (free(node->content), free(node),r == 0);
+		if (r <= 0)
+			return (free(node->content), free(node), r == 0);
 		node->content[r] = '\0';
 		if (last)
 			last->next = node;

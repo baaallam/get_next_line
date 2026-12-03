@@ -6,7 +6,7 @@
 /*   By: kbaaalla <kbaaalla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 18:34:43 by kbaaalla          #+#    #+#             */
-/*   Updated: 2026/12/01 19:36:06 by kbaaalla         ###   ########.fr       */
+/*   Updated: 2026/12/03 15:27:17 by kbaaalla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,12 +30,12 @@ void	free_list(t_list **str)
 
 char	*make_line(t_list *str)
 {
-	char	*list;
+	char	*line;
 	int		cw;
 	int		cr;
 
-	list = malloc(sizeof(char) * (line_len(str) + 1));
-	if (!list)
+	line = malloc(sizeof(char) * (line_len(str) + 1));
+	if (!line)
 		return (NULL);
 	cw = 0;
 	while (str != NULL)
@@ -43,18 +43,18 @@ char	*make_line(t_list *str)
 		cr = 0;
 		while (str->content[cr] != '\n' && str->content[cr] != '\0')
 		{
-			list[cw] = str->content[cr];
+			line[cw] = str->content[cr];
 			cw++;
 			cr++;
 		}
 		if (str->content[cr] == '\n')
 		{
-			list[cw++] = '\n';
+			line[cw++] = '\n';
 			break ;
 		}
 		str = str->next;
 	}
-	return (list[cw] = '\0', list);
+	return (line[cw] = '\0', line);
 }
 
 t_list	*ft_lstlast(t_list *lst)
